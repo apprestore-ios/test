@@ -783,175 +783,87 @@
 #welcomeApp .lp-sub { margin:0 0 12px; }
 #welcomeApp h2 { margin:8px 0 8px; }
 
-
-/* ==========================================================
-   APPRESTORE / LIQUID GLASS — complete visual redesign
-   Presentation-only layer. Existing application logic remains intact.
-   ========================================================== */
-:root {
-  --bg:#050609; --text:#f5f7fb; --muted:#9299a8;
-  --card-bg:rgba(255,255,255,.055); --card-border:1px solid rgba(255,255,255,.15);
-  --box-shadow:0 22px 60px rgba(0,0,0,.48); --input-bg:rgba(255,255,255,.065);
-  --btn-install-bg:rgba(255,255,255,.075); --btn-install-border:rgba(255,255,255,.2);
-  --btn-install-color:#f4f7ff; --nav-bg:rgba(12,14,20,.62);
-}
-html { background:#050609; }
-body {
-  background:radial-gradient(ellipse at 50% -18%,rgba(80,105,150,.22),transparent 42%),
-             radial-gradient(ellipse at 100% 42%,rgba(50,76,120,.10),transparent 38%),#050609;
-  color:#f5f7fb;
-}
-.aurora-bg {
-  opacity:.22; filter:grayscale(.45) saturate(.55) brightness(.42);
-  background-image:linear-gradient(180deg,rgba(4,5,9,.54),rgba(4,5,9,.88)),url("https://github.com/apprestore-ios/failes/releases/download/Логотипы/fon_saita.png");
-}
-.top-navbar {
-  width:calc(100% - 28px); max-width:430px; top:max(9px,env(safe-area-inset-top));
-  padding:9px 11px; border-radius:24px;
-  background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.035) 48%,rgba(255,255,255,.075)),rgba(14,17,24,.55);
-  border:1px solid rgba(255,255,255,.2);
-  box-shadow:0 12px 40px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.035);
-  backdrop-filter:blur(34px) saturate(190%);-webkit-backdrop-filter:blur(34px) saturate(190%);
-}
-.nav-logo {border-radius:13px;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 5px 16px rgba(0,0,0,.38);}
-.nav-title {background:linear-gradient(110deg,#fff 15%,#cbd5e1 60%,#8d9cb3);-webkit-background-clip:text;}
-.back-btn,.burger-btn {border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.16);}
-.container {max-width:470px;padding-left:17px;padding-right:17px;}
-#mainApp {padding-top:2px;gap:0;}
-.catalog-intro {
-  isolation:isolate;position:relative;overflow:hidden;width:100%;min-height:258px;margin:0 0 17px;padding:17px 18px 15px;
-  border-radius:30px;border:1px solid rgba(255,255,255,.23);
-  background:linear-gradient(142deg,rgba(255,255,255,.19) 0%,rgba(255,255,255,.075) 23%,rgba(255,255,255,.025) 55%,rgba(125,155,205,.10) 100%),
-             linear-gradient(120deg,rgba(21,27,39,.78),rgba(9,12,19,.58));
-  box-shadow:0 28px 65px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(255,255,255,.08);
-  backdrop-filter:blur(36px) saturate(190%);-webkit-backdrop-filter:blur(36px) saturate(190%);
-}
-.catalog-intro:before {content:"";position:absolute;z-index:-1;inset:1px;border-radius:29px;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.19),transparent 27%,transparent 68%,rgba(255,255,255,.08));}
-.catalog-intro:after {content:"";position:absolute;z-index:-1;top:-60%;left:-35%;width:80%;height:150%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.055),transparent);filter:blur(8px);pointer-events:none;}
-.catalog-intro-orb {position:absolute;z-index:-1;border-radius:50%;filter:blur(1px);pointer-events:none;}
-.catalog-intro-orb-a {width:190px;height:190px;right:-58px;top:15px;background:radial-gradient(circle,rgba(117,158,220,.25),rgba(80,112,170,.07) 48%,transparent 72%);}
-.catalog-intro-orb-b {width:150px;height:150px;left:-85px;bottom:-80px;background:radial-gradient(circle,rgba(255,255,255,.10),transparent 70%);}
-.catalog-intro-top {display:flex;align-items:center;gap:9px;position:relative;}
-.catalog-intro-logo {width:27px;height:27px;object-fit:contain;border-radius:8px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.4));}
-.catalog-live {display:inline-flex;align-items:center;gap:7px;color:rgba(242,246,255,.78);font-size:10px;font-weight:800;letter-spacing:1.55px;}
-.catalog-live i {width:6px;height:6px;border-radius:50%;background:#a9d8ff;box-shadow:0 0 12px rgba(145,203,255,.9);}
-.catalog-intro-mark {margin-left:auto;font-size:23px;line-height:1;color:rgba(255,255,255,.7);font-weight:500;}
-.catalog-intro-copy {margin-top:22px;position:relative;}
-.catalog-kicker {font-size:9px;letter-spacing:2.7px;font-weight:800;color:#9daec8;margin-bottom:8px;}
-.catalog-intro h1 {margin:0;color:#fff;font-size:clamp(28px,8vw,35px);line-height:1.04;letter-spacing:-1.55px;font-weight:760;text-shadow:0 4px 24px rgba(0,0,0,.28);}
-.catalog-intro h1 span {color:rgba(224,233,247,.76);font-weight:570;}
-.catalog-intro-copy p {margin:9px 0 0;color:rgba(218,226,240,.68);font-size:12px;letter-spacing:.1px;}
-.catalog-intro-bottom {display:flex;align-items:center;gap:14px;margin-top:20px;padding-top:12px;border-top:1px solid rgba(255,255,255,.13);position:relative;}
-.catalog-intro-stat {display:flex;flex-direction:column;gap:2px;}
-.catalog-intro-stat strong {font-size:16px;line-height:1.1;font-weight:760;letter-spacing:-.4px;color:#fff;font-variant-numeric:tabular-nums;}
-.catalog-intro-stat span {font-size:9px;color:rgba(210,220,236,.58);letter-spacing:.35px;}
-.catalog-intro-divider {height:27px;width:1px;background:rgba(255,255,255,.16);}
-.catalog-intro-glass-icon {margin-left:auto;width:31px;height:31px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);}
-.catalog-intro-glass-icon svg {width:16px;height:16px;fill:none;stroke:rgba(235,243,255,.82);stroke-width:1.3;stroke-linecap:round;}
-.bulk-banner,.top-row,.app-search-wrap,.catalog-notice,.info-box,.hero-desc-box,.hero-link {
-  border:1px solid rgba(255,255,255,.16)!important;
-  background:linear-gradient(135deg,rgba(255,255,255,.105),rgba(255,255,255,.025) 60%),rgba(18,22,31,.54)!important;
-  box-shadow:0 14px 34px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.13)!important;
-  backdrop-filter:blur(28px) saturate(175%);-webkit-backdrop-filter:blur(28px) saturate(175%);
-}
-.bulk-banner {border-radius:19px!important;}
-.top-row {gap:9px;margin-bottom:12px;border:0!important;background:none!important;box-shadow:none!important;backdrop-filter:none!important;padding:0;}
-.apps-info,.reviews-link {height:43px;border-radius:16px!important;min-width:0;}
-.apps-info {background:linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.045))!important;border:1px solid rgba(255,255,255,.19)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)!important;}
-.apps-info:before {background:#d9e8ff;box-shadow:0 0 10px rgba(180,213,255,.7);}
-.apps-info-text,.apps-info-num {color:#eaf1fc!important;}
-.reviews-link {background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035))!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.17)!important;}
-.reviews-link-icon {background:rgba(255,255,255,.13)!important;color:#f5dba0!important;box-shadow:none!important;}
-.reviews-link-text {color:#e9edf5!important;}
-.reviews-link-arrow {color:#aab8cf!important;}
-.app-search-wrap {height:52px;margin-bottom:14px;border-radius:18px!important;position:relative;}
-.app-search {height:50px;border:0!important;border-radius:18px!important;background:transparent!important;padding-left:44px;color:#fff;font-size:14px;}
-.app-search::placeholder {color:rgba(211,220,235,.47);}
-.search-icon {left:15px;color:#aab7ca;}
-.search-icon .sf-icon {width:18px;height:18px;}
-.filter-btn {right:8px;width:35px;height:35px;border-radius:12px;background:rgba(255,255,255,.10);color:#e5edf9;border:1px solid rgba(255,255,255,.13);}
-.search-clear {right:47px;}
-.cat-menu {background:rgba(18,22,31,.88);border:1px solid rgba(255,255,255,.2);border-radius:19px;backdrop-filter:blur(32px) saturate(180%);-webkit-backdrop-filter:blur(32px) saturate(180%);}
-.cat-item {border-radius:13px;}
-.apps-grid-container {grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding-bottom:116px;}
-.app-grid-card {
-  min-height:156px;padding:13px 12px 12px;gap:10px;border-radius:23px;
-  position:relative;overflow:hidden;
-  background:linear-gradient(145deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.055) 28%,rgba(255,255,255,.025) 72%,rgba(135,164,205,.075) 100%),rgba(16,20,29,.54)!important;
-  border:1px solid rgba(255,255,255,.19)!important;
-  box-shadow:0 17px 36px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.23),inset 0 -1px 0 rgba(255,255,255,.045)!important;
-  backdrop-filter:blur(30px) saturate(185%);-webkit-backdrop-filter:blur(30px) saturate(185%);
-  transition:transform .24s cubic-bezier(.2,.8,.2,1),border-color .24s,box-shadow .24s;
-}
-.app-grid-card:before {content:"";position:absolute;inset:1px;border-radius:22px;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.12),transparent 34%,transparent 70%,rgba(255,255,255,.045));}
-.app-grid-card:after {content:"";position:absolute;top:-55%;left:-70%;width:55%;height:180%;transform:rotate(28deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.09),transparent);opacity:0;transition:opacity .25s;pointer-events:none;}
-.app-grid-card:active {transform:scale(.975);}
-.app-grid-card:has(.app-cart-btn.in-cart) {border-color:rgba(197,220,255,.55)!important;box-shadow:0 0 0 1px rgba(190,216,255,.08),0 18px 42px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.28)!important;}
-.app-grid-card > div:first-of-type {align-items:center!important;gap:10px!important;}
-.app-grid-icon {width:48px;height:48px;border-radius:15px;border:1px solid rgba(255,255,255,.25);box-shadow:0 7px 17px rgba(0,0,0,.38),0 0 0 3px rgba(255,255,255,.035);}
-.app-grid-name {font-size:12.5px;font-weight:720;letter-spacing:-.25px;color:#fff;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.18;}
-.app-grid-subname {font-size:10px;color:rgba(222,231,245,.62);}
-.app-grid-version {font-size:9.5px;color:rgba(190,202,221,.55);}
-.app-price-tag {font-size:13px;color:#f0f5ff;background:rgba(255,255,255,.085);border:1px solid rgba(255,255,255,.17);border-radius:11px;padding:5px 8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12);}
-.app-cart-btn {width:35px;height:35px;border-radius:12px;background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.23);color:#f3f7ff;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 5px 12px rgba(0,0,0,.18);}
-.app-cart-btn.in-cart {background:linear-gradient(145deg,rgba(193,219,255,.32),rgba(107,151,216,.13));border-color:rgba(196,220,255,.55);color:#fff;}
-.app-new-badge,.app-sale-badge {font-size:8px;letter-spacing:.7px;border:1px solid rgba(255,255,255,.24);box-shadow:0 5px 13px rgba(0,0,0,.3);}
-.cart-fab-wrap {max-width:470px;padding:0 16px;bottom:max(12px,env(safe-area-inset-bottom));}
-.cart-fab-btn {
-  min-height:68px;border-radius:24px;padding:9px 10px 9px 19px;
-  background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.055) 45%,rgba(160,185,225,.12)),rgba(13,17,25,.72)!important;
-  border:1px solid rgba(255,255,255,.27)!important;box-shadow:0 20px 50px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(255,255,255,.07)!important;
-  backdrop-filter:blur(36px) saturate(200%);-webkit-backdrop-filter:blur(36px) saturate(200%);
-}
-.cart-bar-count {color:rgba(224,233,247,.66);}
-.cart-bar-total {color:#fff;font-size:21px;}
-.cart-bar-old {color:rgba(215,224,239,.56);}
-.cart-bar-action {min-height:48px;border-radius:16px;background:linear-gradient(145deg,#f3f6fb,#b9c7dc);color:#101722;border:1px solid rgba(255,255,255,.7);box-shadow:0 7px 20px rgba(0,0,0,.25);font-size:14px;font-weight:800;}
-.auth-box,.menu-sheet,.requisites-card,.cart-summary-card,.cart-item-row,.step-card,.legal-section-card,.faq-item,.story-slide-text,.story-img-wrap {
-  background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035) 58%,rgba(135,165,210,.07)),rgba(14,18,27,.76)!important;
-  border:1px solid rgba(255,255,255,.18)!important;
-  box-shadow:0 20px 55px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.18)!important;
-  backdrop-filter:blur(32px) saturate(180%);-webkit-backdrop-filter:blur(32px) saturate(180%);
-}
-.auth-box {border-radius:28px;}
-.auth-title {color:#f7f9fd;letter-spacing:-.55px;}
-.auth-description,.legal-text,.faq-text,.step-text {color:rgba(221,229,241,.76);}
-.btn {border-radius:16px;}
-.btn-primary {background:linear-gradient(145deg,#f4f7fc,#bac8dc);color:#101722;box-shadow:0 9px 24px rgba(0,0,0,.28),inset 0 1px 0 #fff;}
-.btn-secondary {background:rgba(255,255,255,.085);border:1px solid rgba(255,255,255,.19);}
-.btn-success {background:linear-gradient(145deg,#d9e8ff,#8caedb);color:#101722;}
-.menu-modal {background:rgba(0,0,0,.48);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);}
-.menu-sheet {border-radius:30px 30px 0 0;}
-.menu-item {border-radius:17px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);}
-.menu-icon-wrap {background:rgba(255,255,255,.11);color:#e9f1ff;}
-.cart-item-row {border-radius:18px;}
-.cart-item-price {color:#f4f7ff;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);}
-.cart-summary-row.total span:last-child {color:#e8f0ff;}
-.catalog-notice {border-radius:18px;}
-.catalog-notice-icon {color:#e7d8aa;}
-.bulk-progress-status,.bulk-progress-title {color:#e6edf9;}
-.bulk-seg {background:rgba(255,255,255,.13);}
-.bulk-seg.on {background:linear-gradient(90deg,#dceaff,#819fc8);}
-.faq-item.open {border-color:rgba(208,225,255,.42)!important;}
-.faq-item.open .faq-chev,.legal-section-title,.step-text b,.faq-text b {color:#c7dcff;}
-.story-bar.done,.story-bar.active {background:#d8e6fb;}
-.story-arrow {background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#eaf1fc;}
-#searchEmpty {color:#aeb8c9!important;}
-@media (min-width:600px) {
-  .apps-grid-container {grid-template-columns:repeat(3,minmax(0,1fr));}
-  .catalog-intro {min-height:270px;padding:20px 22px;}
-}
-@media (max-width:360px) {
-  .catalog-intro {padding:15px;min-height:246px;}
-  .catalog-intro h1 {font-size:28px;}
-  .app-grid-card {padding:11px 9px;min-height:150px;}
-  .app-grid-icon {width:42px;height:42px;border-radius:13px;}
-  .app-grid-name {font-size:11.5px;}
-  .app-price-tag {font-size:12px;padding:4px 6px;}
-}
-@media (prefers-reduced-motion:reduce) {
-  .app-grid-card,.app-grid-card:after,.cart-fab-btn {transition:none!important;}
-}
+/* ===== APPRESTORE: NEW LIQUID GLASS CATALOG ===== */
+body.catalog-active{padding-top:calc(max(10px,env(safe-area-inset-top)) + 8px);padding-bottom:calc(112px + env(safe-area-inset-bottom));background:#030812}
+body.catalog-active .top-navbar,body.catalog-active .cart-fab-wrap{display:none!important}
+body.catalog-active .aurora-bg{opacity:.42;filter:brightness(.62) saturate(1.25)}
+#mainApp.active-screen{display:flex;width:100%;max-width:430px;padding:0 15px 24px;gap:0;overflow:visible}
+#mainApp .ar-new-header{display:flex;align-items:center;gap:13px;width:100%;padding:10px 4px 20px}
+#mainApp .ar-brand-icon{width:62px;height:62px;object-fit:cover;border-radius:19px;box-shadow:0 8px 26px #005dff55,0 0 0 1px #ffffff38}
+#mainApp .ar-brand-copy{min-width:0;flex:1}
+#mainApp .ar-brand-name{font-size:21px;font-weight:780;letter-spacing:-.7px;color:#f8fbff}
+#mainApp .ar-brand-name span{color:#55aaff}
+#mainApp .ar-brand-sub{font-size:12px;line-height:1.35;color:#a8b7d2;margin-top:3px;max-width:220px}
+#mainApp .ar-search-launch{width:48px;height:48px;flex:none;border-radius:50%;border:1px solid #ffffff27;background:linear-gradient(145deg,#ffffff22,#ffffff05 55%),#13213a99;box-shadow:inset 0 1px #ffffff35,0 9px 22px #0008;display:grid;place-items:center;color:#eaf3ff}
+#mainApp .ar-search-launch svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#mainApp .ar-feature-card{width:100%;min-height:218px;position:relative;overflow:hidden;border-radius:31px;padding:20px 17px;display:flex;align-items:center;border:1px solid #c9e2ff55;background:radial-gradient(ellipse at 82% 65%,#235cb7aa 0,transparent 46%),linear-gradient(120deg,#17263fdd,#07101fdd 55%,#263d66aa);box-shadow:inset 0 1px 1px #ffffff66,inset 0 -18px 38px #0006,0 18px 44px #0009;isolation:isolate;margin-bottom:17px}
+#mainApp .ar-feature-card:before{content:"";position:absolute;inset:1px;border-radius:30px;background:linear-gradient(135deg,#ffffff22,transparent 28%,transparent 70%,#8fc5ff22);pointer-events:none}
+#mainApp .ar-feature-copy{position:relative;z-index:2;width:59%}
+#mainApp .ar-feature-count{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:30px;background:linear-gradient(120deg,#d9eaff33,#ffffff0c);border:1px solid #d5e8ff50;color:#f1f7ff;font-size:12px;box-shadow:inset 0 1px #ffffff3b}
+#mainApp .ar-feature-count span{color:#ffd54b;font-size:16px}
+#mainApp .ar-feature-copy h1{font-size:25px;line-height:1.08;letter-spacing:-.9px;margin:14px 0 9px;color:#f8fbff;font-weight:780}
+#mainApp .ar-feature-copy p{font-size:13px;line-height:1.4;color:#b9c9e4;margin:0 0 15px}
+#mainApp .ar-feature-cta{border:1px solid #ffffff29;border-radius:30px;padding:10px 15px;background:linear-gradient(135deg,#eaf4ff26,#ffffff0b);color:white;font-size:12px;font-weight:700;box-shadow:inset 0 1px #ffffff38,0 7px 18px #0005}
+#mainApp .ar-feature-cta span{font-size:22px;vertical-align:-2px;margin-left:7px}
+#mainApp .ar-feature-art{position:absolute;right:4%;top:16%;width:43%;height:72%;display:grid;place-items:center;z-index:1}
+#mainApp .ar-orbit{position:absolute;width:135%;height:48%;border:2px solid #b9dcff99;border-radius:50%;transform:rotate(-28deg);box-shadow:0 0 15px #60aaff66,inset 0 0 12px #60aaff44}
+#mainApp .ar-appstore-mark{width:112px;height:112px;border-radius:28px;display:grid;place-items:center;background:linear-gradient(145deg,#74dcff,#0875ee 55%,#073d9b);border:1px solid #c4efff99;box-shadow:inset 0 2px 3px #ffffffb5,0 18px 35px #001c56aa,0 0 35px #3d9aff77;transform:rotate(-9deg)}
+#mainApp .ar-appstore-mark svg{width:67px;height:67px;fill:none;stroke:white;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 3px 4px #002b69)}
+#mainApp .ar-feature-glint{position:absolute;inset:-70% -30%;background:linear-gradient(110deg,transparent 43%,#ffffff0d 49%,#ffffff1d 50%,transparent 56%);transform:rotate(-15deg);pointer-events:none}
+#mainApp .ar-category-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:100%;margin-bottom:23px}
+#mainApp .ar-category-tile{min-height:70px;border-radius:23px;padding:10px 12px;display:flex;align-items:center;gap:10px;text-align:left;color:#f4f8ff;background:linear-gradient(135deg,#d7eaff30,#ffffff0a 40%,#29466c55);border:1px solid #d6e8ff30;box-shadow:inset 0 1px #ffffff35,inset 0 -8px 18px #0005,0 8px 20px #0006;backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);font-size:12px;font-weight:650;line-height:1.25}
+#mainApp .ar-category-symbol{width:40px;height:40px;flex:none;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#dceeff38,#ffffff08);box-shadow:inset 0 1px #ffffff55,0 5px 13px #0005;color:#d9eaff;font-size:23px}
+#mainApp .ar-category-tile b{margin-left:auto;font-size:24px;color:#c5d8f6;font-weight:400}
+#mainApp .ar-catalog-heading{display:flex;align-items:end;justify-content:space-between;gap:8px;margin:0 3px 12px}
+#mainApp .ar-heading-kicker{font-size:9px;letter-spacing:1.5px;color:#78a9e8;font-weight:800}
+#mainApp .ar-catalog-heading h2{font-size:20px;letter-spacing:-.55px;margin:3px 0 0;color:#f7faff}
+#mainApp .ar-catalog-heading>button{border:1px solid #ffffff25;border-radius:30px;padding:8px 13px;background:#ffffff0d;color:#eef5ff;font-size:12px;font-weight:650}
+#mainApp .ar-catalog-heading>button span{font-size:20px;margin-left:5px;vertical-align:-2px}
+#mainApp .bulk-banner{border-radius:16px;margin:0 0 12px;padding:9px 12px;background:linear-gradient(120deg,#173b4caa,#122b48aa);border:1px solid #62c9ff44;box-shadow:inset 0 1px #ffffff25}
+#mainApp .ar-catalog-meta{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:10px}
+#mainApp .apps-info{height:34px;justify-content:flex-start;padding:0 12px;border-radius:30px;background:#8bc9ff12;border:1px solid #8bc9ff2b;box-shadow:none;gap:6px}
+#mainApp .apps-info::before{display:none}
+#mainApp .apps-info-text{font-size:11px;color:#c8d8ef}
+#mainApp .apps-info-num{font-size:13px;color:#fff;background:none;padding:0}
+#mainApp .ar-meta-caption{font-size:10px;color:#a9bad4}
+#mainApp .reviews-link{height:34px;flex:0 0 auto;padding:0 12px;border-radius:30px;background:#ffffff0d;border:1px solid #ffffff24;box-shadow:none}
+#mainApp .reviews-link-icon{width:20px;height:20px;background:#e6ad3a;color:#152033;box-shadow:none}
+#mainApp .reviews-link-text{font-size:11px;color:#f4d18a}
+#mainApp .app-search-wrap{margin-bottom:12px}
+#mainApp .app-search{height:46px;border-radius:16px;padding-left:43px;background:linear-gradient(120deg,#ffffff14,#ffffff06);border:1px solid #d9eaff2e;box-shadow:inset 0 1px #ffffff24,0 8px 20px #0005;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);font-size:13px}
+#mainApp .search-icon{left:15px;color:#a9c5e9}
+#mainApp .filter-btn{right:7px;width:34px;height:34px;border-radius:12px;background:#ffffff12;color:#cfe3ff}
+#mainApp .apps-grid-container{display:flex;flex-direction:column;gap:9px;width:100%;padding-bottom:12px}
+#mainApp .app-grid-card{min-height:82px;padding:10px 11px;border-radius:25px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr;align-items:center;gap:8px 10px;background:linear-gradient(115deg,#dcecff24,#ffffff08 35%,#18315355);border:1px solid #d5e7ff28;box-shadow:inset 0 1px #ffffff35,inset 0 -8px 16px #0005,0 8px 20px #0006;backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);position:relative;overflow:hidden}
+#mainApp .app-grid-card>div:first-of-type{align-items:center!important;gap:13px!important;min-width:0}
+#mainApp .app-grid-icon{width:58px;height:58px;border-radius:17px;border:1px solid #ffffff33;box-shadow:0 5px 14px #0008;object-fit:cover}
+#mainApp .app-grid-name{font-size:14px;font-weight:730;white-space:normal;line-height:1.2;color:#f8fbff}
+#mainApp .app-grid-subname{font-size:11px;color:#a9bad5;margin-top:4px}
+#mainApp .app-grid-version{font-size:9px;color:#8195b5;margin-top:3px}
+#mainApp .app-grid-card>div:nth-of-type(2){grid-column:2;grid-row:1;gap:7px!important;justify-content:flex-end!important;margin:0!important}
+#mainApp .app-price-tag{font-size:13px;padding:8px 11px;border-radius:25px;color:#f3f7ff;background:linear-gradient(135deg,#ffffff1e,#ffffff08);border:1px solid #ffffff25;white-space:nowrap}
+#mainApp .app-cart-btn{width:43px;height:43px;border-radius:50%;background:linear-gradient(145deg,#dcecff27,#ffffff09);border:1px solid #cce4ff40;color:#eaf4ff;box-shadow:inset 0 1px #ffffff40,0 5px 13px #0006}
+#mainApp .app-cart-btn svg{width:19px;height:19px}
+#mainApp .app-cart-btn.in-cart{background:#1b9d7655;border-color:#65e8bc88;color:#8fffd1}
+#mainApp .app-new-badge{top:5px;right:7px;font-size:8px;padding:2px 6px;border:1px solid #ffffff44}
+#mainApp .app-sale-badge{top:5px;left:5px;font-size:8px;padding:2px 6px}
+#mainApp .ar-trust-strip{display:flex;align-items:center;justify-content:space-around;gap:8px;width:100%;padding:13px 10px;margin:8px 0 14px;border-radius:22px;background:linear-gradient(120deg,#c8e3ff20,#ffffff08,#33527a55);border:1px solid #d7eaff35;box-shadow:inset 0 1px #ffffff3b,0 8px 20px #0006;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+#mainApp .ar-trust-strip>div{display:flex;align-items:center;gap:8px;min-width:0}
+#mainApp .ar-trust-strip>div>span{font-size:23px;color:#8fcaff}
+#mainApp .ar-trust-strip section{display:flex;flex-direction:column;gap:3px}
+#mainApp .ar-trust-strip b{font-size:10px;color:#f0f6ff;white-space:nowrap}
+#mainApp .ar-trust-strip small{font-size:9px;color:#9eb2d0;white-space:nowrap}
+#mainApp .ar-trust-strip>i{height:30px;width:1px;background:#dcecff45}
+.ar-bottom-nav{display:none}
+body.catalog-active .ar-bottom-nav{position:fixed;z-index:250;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;left:50%;transform:translateX(-50%);bottom:max(9px,env(safe-area-inset-bottom));width:calc(100% - 24px);max-width:410px;padding:7px;border-radius:27px;background:linear-gradient(130deg,#d9eaff25,#ffffff0b 45%,#29466b55);border:1px solid #d6eaff45;box-shadow:inset 0 1px #ffffff4a,0 15px 40px #000b;backdrop-filter:blur(32px) saturate(190%);-webkit-backdrop-filter:blur(32px) saturate(190%)}
+.ar-bottom-nav button{min-width:0;border:0;border-radius:21px;background:transparent;color:#9cacc6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:5px 2px;font:inherit}
+.ar-bottom-nav button>span{font-size:24px;line-height:1.2;height:27px}
+.ar-bottom-nav button small{font-size:10px}
+.ar-bottom-nav button.active{background:linear-gradient(145deg,#9acaff32,#ffffff08);color:#53b6ff;box-shadow:inset 0 1px #ffffff35}
+.ar-nav-cart{position:relative}
+.ar-nav-cart i{position:absolute;right:-11px;top:-3px;min-width:17px;height:17px;padding:0 4px;border-radius:20px;background:#168aff;color:white;font-size:9px;font-style:normal;display:grid;place-items:center;border:1px solid #b5dcff}
+@media(max-width:360px){#mainApp .ar-feature-copy{width:64%}#mainApp .ar-feature-copy h1{font-size:22px}#mainApp .ar-appstore-mark{width:92px;height:92px}#mainApp .app-grid-icon{width:51px;height:51px}#mainApp .app-price-tag{font-size:11px;padding:7px 8px}#mainApp .ar-trust-strip b{font-size:9px}#mainApp .ar-trust-strip small{font-size:8px}}
+@media(prefers-reduced-motion:reduce){#mainApp .ar-feature-glint{display:none}}
 
     </style>
 </head>
@@ -1134,65 +1046,66 @@ body {
 </script>
 
 <div class="container" id="mainApp">
-    <section class="catalog-intro" aria-label="Каталог AppRestore IOS">
-        <div class="catalog-intro-orb catalog-intro-orb-a"></div>
-        <div class="catalog-intro-orb catalog-intro-orb-b"></div>
-        <div class="catalog-intro-top">
-            <img src="https://github.com/apprestore-ios/failes/releases/download/Логотипы/logo_site.png" alt="" class="catalog-intro-logo">
-            <span class="catalog-live"><i></i> APPRESTORE IOS</span>
-            <span class="catalog-intro-mark"></span>
+    <div class="ar-new-header">
+        <img src="https://github.com/apprestore-ios/failes/releases/download/Логотипы/logo_site.png" alt="AppRestore IOS" class="ar-brand-icon">
+        <div class="ar-brand-copy"><div class="ar-brand-name">AppRestore <span>IOS</span></div><div class="ar-brand-sub">Любимые приложения снова на вашем iPhone</div></div>
+        <button class="ar-search-launch" type="button" aria-label="Поиск" onclick="document.getElementById('appSearchInput').focus();document.getElementById('appSearchInput').scrollIntoView({behavior:'smooth',block:'center'});"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="m16.5 16.5 4 4"/></svg></button>
+    </div>
+
+    <section class="ar-feature-card">
+        <div class="ar-feature-copy">
+            <div class="ar-feature-count"><span>✦</span><b id="arHeroCount">60+</b> приложений</div>
+            <h1>Быстрый выбор<br>приложений</h1>
+            <p>Установка прямо<br>на ваш iPhone</p>
+            <button type="button" class="ar-feature-cta" onclick="document.getElementById('appSearchInput').focus();document.getElementById('appSearchInput').scrollIntoView({behavior:'smooth',block:'center'});">Перейти в каталог <span>›</span></button>
         </div>
-        <div class="catalog-intro-copy">
-            <div class="catalog-kicker">YOUR IPHONE. YOUR APPS.</div>
-            <h1>Всё нужное.<br><span>В одном каталоге.</span></h1>
-            <p>Выберите приложения и соберите свою коллекцию</p>
-        </div>
-        <div class="catalog-intro-bottom">
-            <div class="catalog-intro-stat"><strong id="catalogHeroCount">—</strong><span>приложений</span></div>
-            <div class="catalog-intro-divider"></div>
-            <div class="catalog-intro-stat"><strong>290 ₽</strong><span>стандартная цена</span></div>
-            <div class="catalog-intro-glass-icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg></div>
-        </div>
+        <div class="ar-feature-art" aria-hidden="true"><div class="ar-orbit"></div><div class="ar-appstore-mark"><svg viewBox="0 0 100 100"><path d="M30 72 66 10M48 82 84 20M18 56h66M28 72h52"/><path d="M20 56 10 74M80 56l10 18"/></svg></div></div>
+        <div class="ar-feature-glint"></div>
     </section>
+
+    <div class="ar-category-grid" aria-label="Категории приложений">
+        <button type="button" class="ar-category-tile" onclick="setCategory('banks',this)"><span class="ar-category-symbol">▤</span><span>Банки<br>и финансы</span><b>›</b></button>
+        <button type="button" class="ar-category-tile" onclick="setCategory('social',this)"><span class="ar-category-symbol">●●</span><span>Мессенджеры<br>и соцсети</span><b>›</b></button>
+        <button type="button" class="ar-category-tile" onclick="setCategory('investments',this)"><span class="ar-category-symbol">◈</span><span>Инвестиции<br>и биржи</span><b>›</b></button>
+        <button type="button" class="ar-category-tile" onclick="setCategory('other',this)"><span class="ar-category-symbol">▦</span><span>Сервисы<br>и другое</span><b>›</b></button>
+    </div>
+
+    <div class="ar-catalog-heading"><div><span class="ar-heading-kicker">APPRESTORE COLLECTION</span><h2>Популярные приложения</h2></div><button type="button" onclick="setCategory('all',this)">Все <span>›</span></button></div>
+
     <div class="bulk-banner" id="bulkBanner">
-        <div class="bulk-banner-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>
-        </div>
-        <div>
-            <div class="bulk-banner-title">Скидка <b>-40 ₽</b> на каждое приложение</div>
-            <div class="bulk-banner-sub">При покупке от 3 приложений</div>
-        </div>
+        <div class="bulk-banner-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></div>
+        <div><div class="bulk-banner-title">Скидка <b>-40 ₽</b> на каждое приложение</div><div class="bulk-banner-sub">При покупке от 3 приложений</div></div>
     </div>
-    <div class="top-row">
-    <div class="apps-info">
-        <span class="apps-info-text">Приложений</span>
-        <span class="apps-info-num" id="appCountDisplay">0</span>
+
+    <div class="ar-catalog-meta">
+        <div class="apps-info"><span class="apps-info-text">В каталоге</span><span class="apps-info-num" id="appCountDisplay">0</span><span class="ar-meta-caption">приложений</span></div>
+        <a class="reviews-link" href="https://t.me/apprestore_ios/15?comment=1" target="_blank" rel="noopener noreferrer"><div class="reviews-link-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3.5 2.6 5.3 5.9.9-4.25 4.15 1 5.85L12 16.9l-5.25 2.8 1-5.85L3.5 9.7l5.9-.9z"/></svg></div><div class="reviews-link-text">Отзывы</div><svg class="reviews-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 6 6 6-6 6"/></svg></a>
     </div>
-    <a class="reviews-link" href="https://t.me/apprestore_ios/15?comment=1" target="_blank" rel="noopener noreferrer">
-        <div class="reviews-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.15 1 5.85L12 16.9l-5.25 2.8 1-5.85L3.5 9.7l5.9-.9L12 3.5z" fill="currentColor"/></svg></div>
-        <div class="reviews-link-text">Наши отзывы</div>
-        <svg class="reviews-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
-    </a>
-    </div>
+
     <div class="app-search-wrap">
         <span class="search-icon"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-search"/></svg></span>
         <input type="text" id="appSearchInput" class="app-search" placeholder="Найти приложение..." autocomplete="off" oninput="filterApps()">
         <button type="button" id="searchClear" class="search-clear" onclick="clearAppSearch()"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-clear"/></svg></button>
-        <button type="button" id="filterBtn" class="filter-btn" onclick="toggleCatMenu(event)" aria-label="Категории" aria-expanded="false">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
-            <span class="filter-dot"></span>
-        </button>
+        <button type="button" id="filterBtn" class="filter-btn" onclick="toggleCatMenu(event)" aria-label="Категории" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span class="filter-dot"></span></button>
         <div class="cat-menu" id="catMenu">
-            <button type="button" class="cat-item active" data-cat="all" onclick="setCategory('all', this)"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-all"/></svg><span class="cat-name">Все</span><span class="cat-check">&#10003;</span></button>
-            <button type="button" class="cat-item" data-cat="banks" onclick="setCategory('banks', this)"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-bank"/></svg><span class="cat-name">Банки</span><span class="cat-check">&#10003;</span></button>
-            <button type="button" class="cat-item" data-cat="social" onclick="setCategory('social', this)"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-social"/></svg><span class="cat-name">Соцсети</span><span class="cat-check">&#10003;</span></button>
-            <button type="button" class="cat-item" data-cat="investments" onclick="setCategory('investments', this)"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-invest"/></svg><span class="cat-name">Инвестиции</span><span class="cat-check">&#10003;</span></button>
-            <button type="button" class="cat-item" data-cat="other" onclick="setCategory('other', this)"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-other"/></svg><span class="cat-name">Другие</span><span class="cat-check">&#10003;</span></button>
+            <button type="button" class="cat-item active" data-cat="all" onclick="setCategory('all', this)"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-all"/></svg><span class="cat-name">Все</span><span class="cat-check">✓</span></button>
+            <button type="button" class="cat-item" data-cat="banks" onclick="setCategory('banks', this)"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-bank"/></svg><span class="cat-name">Банки</span><span class="cat-check">✓</span></button>
+            <button type="button" class="cat-item" data-cat="social" onclick="setCategory('social', this)"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-social"/></svg><span class="cat-name">Соцсети</span><span class="cat-check">✓</span></button>
+            <button type="button" class="cat-item" data-cat="investments" onclick="setCategory('investments', this)"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-invest"/></svg><span class="cat-name">Инвестиции</span><span class="cat-check">✓</span></button>
+            <button type="button" class="cat-item" data-cat="other" onclick="setCategory('other', this)"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-other"/></svg><span class="cat-name">Другие</span><span class="cat-check">✓</span></button>
         </div>
     </div>
-    <div id="searchEmpty" style="display:none; text-align:center; color:var(--muted); font-size:13px; padding:30px;"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-search"/></svg> Ничего не найдено</div>
+    <div id="searchEmpty" style="display:none;text-align:center;color:var(--muted);font-size:13px;padding:30px;"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-search"/></svg> Ничего не найдено</div>
     <div class="apps-grid-container" id="appListContainer"></div>
+    <div class="ar-trust-strip"><div><span>◈</span><section><b>Безопасная установка</b><small>Без передачи данных Apple ID</small></section></div><i></i><div><span>♧</span><section><b>Поддержка</b><small>На каждом этапе</small></section></div></div>
 </div>
+
+<nav class="ar-bottom-nav" aria-label="Основная навигация">
+    <button class="active" type="button" onclick="switchScreen('welcomeApp')"><span>⌂</span><small>Главная</small></button>
+    <button type="button" onclick="switchScreen('mainApp')"><span>▦</span><small>Каталог</small></button>
+    <button type="button" onclick="openCartScreen()"><span class="ar-nav-cart">🛒<i id="arCartBadge">0</i></span><small>Корзина</small></button>
+    <button type="button" onclick="toggleBurgerMenu()"><span>♙</span><small>Профиль</small></button>
+</nav>
 
 <div class="cart-fab-wrap">
     <button type="button" class="cart-fab-btn" id="cartFabBtn" onclick="openCartScreen()" aria-label="Открыть корзину">
@@ -2145,6 +2058,7 @@ function generateAppsGrid() {
         </div>`;
     });
     container.innerHTML = html;
+    const heroCount = document.getElementById("arHeroCount"); if (heroCount) heroCount.textContent = appsData.filter(a => isAppVisible(a.key)).length + "+";
     filterApps();
 }
 
@@ -2437,6 +2351,8 @@ function renderCartScreen() {
 }
 
 function updateCartUI() {
+    const arBadge = document.getElementById("arCartBadge"); if (arBadge) arBadge.textContent = cartItems.size > 9 ? "9+" : String(cartItems.size);
+
     updateBulkBanner();
     appsData.forEach(app => {
         const card = document.getElementById("appCard_" + app.key);
@@ -2816,6 +2732,8 @@ function switchScreen(id, pushHistory = true) {
         sessionStorage.setItem("previousScreen", previousScreen);
     }
     currentScreenId = id;
+    document.body.classList.toggle("catalog-active", id === "mainApp");
+    document.querySelectorAll(".ar-bottom-nav button").forEach((b, i) => b.classList.toggle("active", (id === "welcomeApp" && i === 0) || (id === "mainApp" && i === 1) || (id === "cartApp" && i === 2) || (i === 3 && ["myOrdersApp", "guideApp", "tipsApp", "policyApp", "offerApp"].includes(id))));
     sessionStorage.setItem("currentScreenId", currentScreenId);
 
     if (["maintenanceApp", "tokenErrorApp", "paymentApp", "orderWaitApp", "orderApprovedApp", "orderRejectedApp", "myOrdersApp", "guideApp", "tipsApp", "policyApp", "offerApp"].includes(id)) {
@@ -3451,8 +3369,6 @@ function filterApps() {
     const emptyEl = document.getElementById("searchEmpty");
     if (emptyEl) emptyEl.style.display = count === 0 ? "block" : "none";
     const countEl = document.getElementById("appCountDisplay");
-    const heroCount = document.getElementById("catalogHeroCount");
-    if (heroCount) heroCount.textContent = count;
     if (countEl) {
         const prev = countEl.textContent;
         countEl.textContent = count;
