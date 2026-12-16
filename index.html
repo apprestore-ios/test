@@ -808,7 +808,7 @@
       .fw-title { font-size: 21px; font-weight: 800; margin: 2px 30px 4px; line-height: 1.2; }
       .fw-sub { font-size: 12.5px; color: var(--muted); line-height: 1.45; margin: 0 6px 14px; }
       .fw-wheel-wrap { position: relative; width: min(268px, 70vw); aspect-ratio: 1; margin: 14px auto 16px; }
-      .fw-wheel { width: 100%; height: 100%; border-radius: 50%; transition: transform 5.4s cubic-bezier(0.12, 0.62, 0.08, 1); will-change: transform; filter: drop-shadow(0 12px 26px rgba(0,0,0,0.55)); }
+      .fw-wheel { width: 100%; height: 100%; border-radius: 50%; will-change: transform; filter: drop-shadow(0 12px 26px rgba(0,0,0,0.55)); }
       .fw-wheel svg { width: 100%; height: 100%; display: block; }
       .fw-pointer { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); width: 28px; height: 34px; z-index: 3; filter: drop-shadow(0 3px 5px rgba(0,0,0,0.55)); }
       .fw-hub { position: absolute; top: 50%; left: 50%; width: 50px; height: 50px; margin: -25px 0 0 -25px; border-radius: 50%; z-index: 2; background: radial-gradient(circle at 35% 30%, #fff, #cbd5e1 60%, #94a3b8); box-shadow: 0 4px 12px rgba(0,0,0,0.5), inset 0 -3px 6px rgba(0,0,0,0.18); display: flex; align-items: center; justify-content: center; color: #0b0f17; font-size: 20px; }
@@ -1775,11 +1775,12 @@ const BULK_PER_ITEM = 40;     // скидка на каждое приложен
 // ===================== КОЛЕСО ФОРТУНЫ =====================
 // Шансы (сумма = 100). Порядок в массиве = порядок секторов по часовой стрелке от указателя.
 const FORTUNE_PRIZES = [
-    { pct: 5,  chance: 40, color: "#3b82f6" },
-    { pct: 50, chance: 10, color: "#a855f7" },
-    { pct: 15, chance: 20, color: "#06b6d4" },
-    { pct: 70, chance: 5,  color: "#f59e0b" },
-    { pct: 30, chance: 25, color: "#22c55e" }
+    { pct: 10, chance: 50, color: "#3b82f6" },
+    { pct: 40, chance: 10, color: "#ec4899" },
+    { pct: 20, chance: 17, color: "#06b6d4" },
+    { pct: 80, chance: 3,  color: "#f59e0b" },
+    { pct: 30, chance: 15, color: "#22c55e" },
+    { pct: 50, chance: 5,  color: "#a855f7" }
 ];
 const FORTUNE_COOLDOWN_MS = 5 * 24 * 3600 * 1000; // одна прокрутка раз в 5 дней (по device id)
 const FORTUNE_TTL_MS = 3600 * 1000;               // скидка живёт 1 час
@@ -1788,13 +1789,13 @@ const FORTUNE_CACHE_KEY = "apprestore_fortune_cache";
 const FORTUNE_LOCAL_KEY = "apprestore_fortune_local";
 const PROMO_FORTUNE_BLOCK_TEXT = "Промокод не суммируется со скидкой колеса фортуны";
 
-let fortune = { pct: 0, expiresAt: 0, nextSpinAt: 0, used: false, offset: 0, loaded: false, err: false, busy: false, local: false, frozen: false, wheelRot: 0, msg: "" };
+let fortune = { pct: 0, expiresAt: 0, nextSpinAt: 0, used: false, offset: 0, loaded: false, err: false, busy: false, local: false, frozen: false, wheelRot: 0, spinRaf: 0, msg: "" };
 let fortuneWasActive = false;
 
 function fortuneNow() { return Date.now() + fortune.offset; }
 
 function fortuneIsActive() {
-    if (!fortune.pct || fortune.used) return false;
+    if (!fortune.pct || fortune.used || !FORTUNE_PRIZES.some(p => p.pct === fortune.pct)) return false;
     return fortune.frozen || fortuneNow() < fortune.expiresAt;
 }
 
@@ -1941,20 +1942,59 @@ function fortuneBuildWheel() {
     el.innerHTML = s;
 }
 
-function fortuneWheelRotateTo(pct, animate) {
+function fortuneSetRot(deg) {
+    fortune.wheelRot = deg;
     const el = document.getElementById("fortuneWheel");
+    if (el) el.style.transform = `rotate(${deg}deg)`;
+}
+
+// угол, при котором под указателем окажется сектор pct (с небольшим случайным сдвигом внутри сектора)
+function fortuneTargetDelta(pct) {
     const idx = FORTUNE_PRIZES.findIndex(p => p.pct === pct);
-    if (!el || idx < 0) return;
+    if (idx < 0) return null;
     const seg = 360 / FORTUNE_PRIZES.length;
-    const jitter = (Math.random() - 0.5) * seg * 0.7;       // не строго по центру сектора
-    const target = -(idx * seg + seg / 2 + jitter);
-    const cur = fortune.wheelRot;
-    const curMod = ((cur % 360) + 360) % 360;
-    const delta = (((target - curMod) % 360) + 360) % 360;
-    fortune.wheelRot = animate ? cur + 360 * 6 + delta : cur + delta;
-    el.style.transition = animate ? "" : "none";
-    void el.offsetWidth;
-    el.style.transform = `rotate(${fortune.wheelRot}deg)`;
+    const target = -(idx * seg + seg / 2 + (Math.random() - 0.5) * seg * 0.7);
+    const curMod = ((fortune.wheelRot % 360) + 360) % 360;
+    return (((target - curMod) % 360) + 360) % 360;
+}
+
+// мгновенно поставить колесо на сектор (без анимации)
+function fortuneWheelRotateTo(pct) {
+    const d = fortuneTargetDelta(pct);
+    if (d !== null) fortuneSetRot(fortune.wheelRot + d);
+}
+
+// свободное вращение, пока ждём ответ сервера
+function fortuneFreeSpinStart() {
+    fortuneFreeSpinStop();
+    let last = performance.now();
+    const step = t => {
+        fortuneSetRot(fortune.wheelRot + Math.min(64, t - last) * 1.1);
+        last = t;
+        fortune.spinRaf = requestAnimationFrame(step);
+    };
+    fortune.spinRaf = requestAnimationFrame(step);
+}
+function fortuneFreeSpinStop() {
+    if (fortune.spinRaf) cancelAnimationFrame(fortune.spinRaf);
+    fortune.spinRaf = 0;
+}
+
+// плавное торможение до нужного сектора
+function fortuneDecelerateTo(pct) {
+    fortuneFreeSpinStop();
+    return new Promise(resolve => {
+        const delta = fortuneTargetDelta(pct);
+        if (delta === null) return resolve();
+        const from = fortune.wheelRot, dist = 360 * 4 + delta, dur = 4600;
+        const t0 = performance.now();
+        const step = t => {
+            const k = Math.min(1, (t - t0) / dur);
+            fortuneSetRot(from + dist * (1 - Math.pow(1 - k, 3)));
+            if (k < 1) requestAnimationFrame(step); else resolve();
+        };
+        requestAnimationFrame(step);
+    });
 }
 
 function fortuneConfetti() {
@@ -1983,21 +2023,32 @@ async function fortuneSpin() {
     fortune.busy = true;
     fortune.msg = "";
     fortuneUpdateUI();
-    const res = await fortuneSpinRequest();
-    if (!res || (!res.ok && res.error === "network") || (!res.ok && res.error !== "cooldown")) {
+    fortuneFreeSpinStart();                      // колесо крутится сразу, не дожидаясь сервера
+    const [res] = await Promise.all([fortuneSpinRequest(), new Promise(r => setTimeout(r, 700))]);
+    if (!res || (!res.ok && res.error !== "cooldown")) {
+        fortuneFreeSpinStop();
         fortune.busy = false;
         fortune.msg = "Не удалось связаться с сервером. Попробуйте ещё раз.";
         fortuneUpdateUI();
         return;
     }
-    if (!res.ok) {  // кулдаун (например, крутили с другой вкладки)
+    if (!res.ok) {                               // кулдаун (например, крутили с другой вкладки)
+        fortuneFreeSpinStop();
         fortune.busy = false;
         fortuneApplyStatus(res);
         fortuneUpdateUI();
         return;
     }
-    fortuneWheelRotateTo(Number(res.pct), true);
-    await new Promise(r => setTimeout(r, 5500));
+    if (!FORTUNE_PRIZES.some(p => p.pct === Number(res.pct))) {
+        // сервер вернул скидку, которой нет на колесе — в Supabase стоит старая версия SQL
+        fortuneFreeSpinStop();
+        fortune.busy = false;
+        fortuneApplyStatus(res);
+        fortune.msg = "Ошибка настройки: обновите функции в Supabase (fortune_wheel.sql).";
+        fortuneUpdateUI();
+        return;
+    }
+    await fortuneDecelerateTo(Number(res.pct));
     fortune.busy = false;
     fortuneApplyStatus(res);
     fortuneWasActive = true;
@@ -2021,7 +2072,7 @@ function openFortune() {
     document.getElementById("burgerMenuModal")?.classList.remove("active");
     document.getElementById("fortuneModal")?.classList.add("active");
     fortune.msg = "";
-    if (!fortune.busy && fortune.pct) fortuneWheelRotateTo(fortune.pct, false);
+    if (!fortune.busy && fortune.pct) fortuneWheelRotateTo(fortune.pct);
     fortuneUpdateUI();
     fortuneRefresh();
 }
@@ -2079,7 +2130,7 @@ function fortuneUpdateUI() {
         tText = "Крутим колесо\u2026"; sText = "Удача уже в пути";
         bText = "Крутим\u2026"; bDis = true;
     } else if (!fortune.loaded) {
-        tText = "Колесо фортуны"; sText = "Выиграйте скидку до 70% на приложение";
+        tText = "Колесо фортуны"; sText = "Выиграйте скидку до 80% на приложение";
         bText = fortune.err ? "Нет связи. Повторить" : "Проверяем\u2026"; bDis = !fortune.err;
     } else if (active) {
         tText = "Ваша скидка \u2212" + fortune.pct + "%";
